@@ -12,7 +12,10 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/candidates")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://azure-hire-ai.vercel.app"
+})
 public class CandidateController {
 
     private final CandidateRepository candidateRepository;
