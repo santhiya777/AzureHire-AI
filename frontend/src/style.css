@@ -1,0 +1,257 @@
+
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    background: #0b1220;
+    color: #e8eef8;
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+  }
+  
+  .shell {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #2563eb;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+  }
+  
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #8ea3c5;
+    margin: 0 0 4px;
+  }
+  
+  h1 {
+    font-size: 24px;
+    margin: 0;
+  }
+  
+  .hero {
+    padding: 54px 0 28px;
+  }
+  
+  .pill {
+    border: 1px solid #31517d;
+    color: #9cc3ff;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .hero h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    max-width: 650px;
+    line-height: 1.12;
+    margin: 22px 0 12px;
+  }
+  
+  .hero p {
+    color: #9aabc5;
+    max-width: 650px;
+    line-height: 1.7;
+  }
+  
+  .panel {
+    background: #121e31;
+    border: 1px solid #263a58;
+    border-radius: 18px;
+    padding: 24px;
+  }
+  
+  .panel label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 12px;
+  }
+  
+  textarea {
+    width: 100%;
+    resize: vertical;
+    background: #0b1526;
+    border: 1px solid #344967;
+    border-radius: 10px;
+    padding: 14px;
+    color: #edf4ff;
+    font: inherit;
+  }
+  
+  button {
+    margin-top: 14px;
+    background: #2563eb;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  
+  /* AI Candidate Review */
+  .answer {
+    margin-top: 22px;
+    padding: 18px;
+    background: #0b1526;
+    border-radius: 12px;
+    line-height: 1.7;
+  }
+  
+  .answer h3 {
+    margin-top: 0;
+  }
+  
+  .answer h4 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+  
+  .answer label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  
+  .answer input,
+  .answer textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: #121e31;
+    color: #edf4ff;
+    border: 1px solid #344967;
+    border-radius: 8px;
+    font: inherit;
+  }
+  
+  .answer textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  
+  .answer button {
+    margin-top: 20px;
+  }
+  
+  .error {
+    color: #ff9b9b;
+  }
+  
+  footer {
+    margin-top: 28px;
+    color: #7186a6;
+    font-size: 12px;
+  }
+  
+/* General form layout */
+.panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .panel form label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 2px;
+  }
+  
+  /* Input fields */
+  .panel input,
+  .panel textarea {
+    width: 100%;
+    padding: 12px;
+    background: #0b1526;
+    color: #edf4ff;
+    border: 1px solid #344967;
+    border-radius: 8px;
+    font: inherit;
+  }
+  
+  .panel input:focus,
+  .panel textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+  }
+  
+  /* AI Candidate Review */
+  .answer label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  
+  .answer h4 {
+    margin-top: 25px;
+    margin-bottom: 5px;
+    color: #9cc3ff;
+  }
+  
+  .answer p {
+    color: #9aabc5;
+  }
+  
+  .answer button {
+    margin-top: 20px;
+  }
+  
+  .muted {
+    font-size: 12px;
+    color: #8ea3c5;
+  }
+  
+  /* Candidate cards */
+  .candidate-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 16px;
+    background: #0b1526;
+    border: 1px solid #263a58;
+    border-radius: 12px;
+  }
+  
+  .candidate-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+  }
+  
+  .success {
+    color: #86efac;
+  }
+  
+  .delete-button {
+    background: #dc2626;
+    flex-shrink: 0;
+  }
+  
