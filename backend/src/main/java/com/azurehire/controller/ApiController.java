@@ -13,7 +13,12 @@ import org.springframework.web.client.RestClient;
 })
 public class ApiController {
     private final RestClient aiClient = RestClient.builder()
-            .baseUrl("http://localhost:5001")
+    .baseUrl(
+        System.getenv().getOrDefault(
+            "AI_SERVICE_URL",
+            "http://localhost:5001"
+        )
+    )
             .build();
 
     @GetMapping("/health")
