@@ -1,6 +1,7 @@
 
 import os
 import io
+import time
 import json
 import logging
 import requests
@@ -95,14 +96,12 @@ def get_model():
 # GEMINI / OLLAMA AI GENERATION
 # ==========================================================
 
-def generate_ai(
-    prompt,
-    json_mode=False,
-    max_tokens=1200
-):
+def generate_ai(prompt, json_mode=False, max_tokens=1200):
+
+    gemini_error = None
 
     # ------------------------------------------------------
-    # CLOUD AI: GEMINI
+    # CLOUD AI: GEMINI WITH AUTOMATIC RETRIES
     # ------------------------------------------------------
 
     if gemini_client is not None:
@@ -111,53 +110,79 @@ def generate_ai(
             "max_output_tokens": max_tokens
         }
 
-        # Gemini 3 uses thinking_level.
-        # Other models use temperature.
         if GEMINI_MODEL.startswith("gemini-3"):
-
-            config["thinking_config"] = (
-                types.ThinkingConfig(
-                    thinking_level=types.ThinkingLevel.LOW
-                )
+            config["thinking_config"] = types.ThinkingConfig(
+                thinking_level=types.ThinkingLevel.LOW
             )
-
         else:
+            config["temperature"] = 0 if json_mode else 0.2
 
-            config["temperature"] = (
-                0 if json_mode else 0.2
-            )
-
-        # Request structured JSON when needed.
         if json_mode:
+            config["response_mime_type"] = "application/json"
 
-            config["response_mime_type"] = (
-                "application/json"
-            )
+        # Initial attempt + 3 retries
+        retry_delays = [2, 4, 8]
 
-        response = gemini_client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                **config
-            )
-        )
+        for attempt in range(4):
+            try:
+                app.logger.info(
+                    "Gemini request attempt %s/4.",
+                    attempt + 1
+                )
 
-        output = (
-            response.text or ""
-        ).strip()
+                response = gemini_client.models.generate_content(
+                    model=GEMINI_MODEL,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(**config)
+                )
 
-        if not output:
+                output = (response.text or "").strip()
 
-            raise RuntimeError(
-                "Gemini returned an empty response."
-            )
+                if not output:
+                    raise RuntimeError(
+                        "Gemini returned an empty response."
+                    )
 
-        return output, GEMINI_MODEL
+                app.logger.info("Gemini response successful.")
 
+                return output, GEMINI_MODEL
+
+            except Exception as exc:
+
+                gemini_error = exc
+
+                status_code = (
+                    getattr(exc, "code", None)
+                    or getattr(exc, "status_code", None)
+                )
+
+                # Retry temporary server errors and rate limits.
+                if status_code in (429, 500, 502, 503, 504):
+
+                    if attempt < 3:
+                        delay = retry_delays[attempt]
+
+                        app.logger.warning(
+                            "Gemini returned %s. Retrying in %s seconds.",
+                            status_code,
+                            delay
+                        )
+
+                        time.sleep(delay)
+                        continue
+
+                app.logger.exception(
+                    "Gemini request failed."
+                )
+                break
 
     # ------------------------------------------------------
-    # LOCAL AI: OLLAMA
+    # LOCAL AI FALLBACK: OLLAMA
     # ------------------------------------------------------
+
+    app.logger.warning(
+        "Trying Ollama fallback."
+    )
 
     payload = {
         "model": OLLAMA_MODEL,
@@ -174,25 +199,39 @@ def generate_ai(
     if json_mode:
         payload["format"] = "json"
 
-    response = requests.post(
-        OLLAMA_URL,
-        json=payload,
-        timeout=(10, 300)
-    )
-
-    response.raise_for_status()
-
-    output = (
-        response.json().get("response", "")
-    ).strip()
-
-    if not output:
-
-        raise RuntimeError(
-            "Ollama returned an empty response."
+    try:
+        response = requests.post(
+            OLLAMA_URL,
+            json=payload,
+            timeout=(3, 300)
         )
 
-    return output, OLLAMA_MODEL
+        response.raise_for_status()
+
+        output = (
+            response.json().get("response", "")
+        ).strip()
+
+        if not output:
+            raise RuntimeError(
+                "Ollama returned an empty response."
+            )
+
+        app.logger.info("Ollama response successful.")
+
+        return output, OLLAMA_MODEL
+
+    except Exception as ollama_error:
+
+        app.logger.exception(
+            "Ollama fallback failed."
+        )
+
+        raise RuntimeError(
+            "Both Gemini and Ollama are currently unavailable. "
+            f"Gemini error: {gemini_error}. "
+            f"Ollama error: {ollama_error}"
+        ) from ollama_error
 
 
 # ==========================================================
