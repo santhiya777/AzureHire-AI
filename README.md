@@ -2,63 +2,24 @@
 
 A local-first starter for a multi-agent recruitment assistant.
 
+
+4. Commit the changes. GitHub will render the diagram automatically.
+
+### Option 2: Download a PNG image
+
+<Link url="https://mermaid.live/" title="Open Mermaid Live Editor"/>.
+
+1. Paste the Mermaid code into the editor.
+2. Preview the architecture.
+3. Select **Actions → Export PNG** or **Export SVG**.
+4. Save it as `azurehire-architecture.png`.
+5. Upload it to your repository, for example, inside `docs/images/`.
+6. Display it in README:
+
+```markdown
 ## Architecture
-- `frontend/`: React + Vite UI
-- `backend/`: Spring Boot REST API (Java 17+)
-- `ai-service/`: Python Flask service calling local Ollama
-- MongoDB and ChromaDB are planned integrations; this starter runs without them.
 
-
-flowchart TB
-    USER["Recruiter / User"]
-
-    subgraph FRONTEND["Frontend Layer"]
-        REACT["React + Vite UI"]
-    end
-
-    subgraph BACKEND["Backend Layer – Java"]
-        SPRING["Spring Boot REST API"]
-        HEALTH["Health API"]
-        AIAPI["AI Assistant API"]
-        RESUME["Resume Upload API"]
-        CANDIDATES["Candidate API"]
-    end
-
-    subgraph AISERVICE["AI Processing Layer – Python"]
-        FLASK["Flask AI Service"]
-        PARSER["PDF Resume Parser"]
-        EXTRACT["Resume Information Extraction"]
-        MATCH["Candidate–Job Skill Matching"]
-        ASSISTANT["AI Recruitment Assistant"]
-    end
-
-    subgraph LOCAL["Local AI Runtime"]
-        OLLAMA["Ollama"]
-        MODEL["Qwen 2.5 – 3B"]
-    end
-
-    USER --> REACT
-    REACT --> SPRING
-    SPRING --> HEALTH
-    SPRING --> AIAPI
-    SPRING --> RESUME
-    SPRING --> CANDIDATES
-
-    AIAPI --> FLASK
-    RESUME --> FLASK
-    FLASK --> PARSER
-    PARSER --> EXTRACT
-    EXTRACT --> MATCH
-    FLASK --> ASSISTANT
-    ASSISTANT --> OLLAMA
-    OLLAMA --> MODEL
-
-    MODEL --> ASSISTANT
-    ASSISTANT --> FLASK
-    MATCH --> FLASK
-    FLASK --> SPRING
-    SPRING --> REACT
-
+![AzureHire AI Architecture](docs/images/azurehire-architecture.png)
 ## Prerequisites
 - Java 17 or 21
 - Maven 3.9+
@@ -115,6 +76,23 @@ Test:
 curl http://localhost:8080/api/health
 ```
 
+4. Commit the changes. GitHub will render the diagram automatically.
+
+### Option 2: Download a PNG image
+
+<Link url="https://mermaid.live/" title="Open Mermaid Live Editor"/>.
+
+1. Paste the Mermaid code into the editor.
+2. Preview the architecture.
+3. Select **Actions → Export PNG** or **Export SVG**.
+4. Save it as `azurehire-architecture.png`.
+5. Upload it to your repository, for example, inside `docs/images/`.
+6. Display it in README:
+
+```markdown
+## Architecture
+
+![AzureHire AI Architecture](docs/images/azurehire-architecture.png)
 ## 4. Start React
 Open a third terminal:
 ```powershell
